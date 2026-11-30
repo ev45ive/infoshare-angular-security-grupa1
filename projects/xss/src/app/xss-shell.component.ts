@@ -24,6 +24,7 @@ const cmsFixture = {
             >
             <a href="/directives" class="text-indigo-700 underline">Dyrektywy i komponent</a>
             <a href="/xss/bindings" class="text-indigo-700 underline">Bindowania</a>
+            <a href="/xss/dynamic-loading" class="text-indigo-700 underline">dynamic loading</a>
           </nav>
           <p class="text-xs font-semibold uppercase tracking-widest text-indigo-700">
             Angular security lab · L0.1

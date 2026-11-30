@@ -25,6 +25,7 @@ import {
   BypassSolutionHintComponent,
 } from './scenarios/sanitizer-bypass';
 import { AngularBindings } from './scenarios/bindings';
+import { AngularDynamicLoading } from './scenarios/dynamic-loading';
 
 export const xssRoutes: Routes = [
   { path: '', pathMatch: 'full', component: XssShellComponent },
@@ -39,6 +40,7 @@ export const xssRoutes: Routes = [
     path: 'xss',
     children: [
       { path: 'bindings', component: AngularBindings },
+      { path: 'dynamic-loading', component: AngularDynamicLoading },
       { path: 'dom', component: DomLabComponent },
       { path: 'dom-hint', outlet: 'hint', component: DomHintComponent },
       { path: 'dom-solution', component: DomSolutionComponent },
