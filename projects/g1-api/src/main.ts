@@ -8,9 +8,11 @@ import {
   withInterceptors,
   withNoXsrfProtection,
   withXsrfConfiguration,
+  HttpXsrfTokenExtractor,
   type HttpInterceptorFn,
 } from '@angular/common/http';
-import { retry, timer } from 'rxjs';
+import { catchError, retry, timeout, timer } from 'rxjs';
+import { inject } from '@angular/core';
 
 const allowedOrigins = new Set([location.origin, 'https://api.example.com']);
 
@@ -37,19 +39,36 @@ const demoBearer: HttpInterceptorFn = (req, next) => {
       },
     }),
   );
-
-  return next(req).pipe(
-    // retry({
-    //   count:3,
-    //   delay(error, retryCount) {
-    //     // if (error instanceof HttpErrorResponse)
-    //     // if RETRYABLE_HTTP_ERROR_CODES
-    //     // if (error.code == 429 && error.headers.tryagainafter ... )
-    //     return timer(500 * retryCount ** 2) // exponential backoff
-    //   },
-    // })
-  );
 };
+
+// Types - SETS
+//  TOP - unknown (any?)
+
+//   Food = Fruit | Vegetable | Meat
+//   X = A & B // never
+
+//  BOTTOM - never
+
+const errorInterceptor: HttpInterceptorFn = (req, next) =>
+  next(req).pipe(
+    timeout(5_000),
+    retry({
+      count: 3,
+      delay(error: unknown, retryCount) {
+        if (!(error instanceof HttpErrorResponse)) throw error;
+        if (!RETRYABLE_HTTP_ERROR_CODES[error.status]) throw error;
+
+        // if (error.status == 429 && error.headers.get('Retry-After'))
+        //   return timer(error.headers.get('Retry-After'));
+
+        return timer(500 * retryCount ** 2); // exponential backoff
+      },
+    }),
+    catchError((error: unknown) => {
+      // inject(TelemetryService).report()
+      throw error;
+    }),
+  );
 
 const RIDinterceptor: HttpInterceptorFn = (req, next) => {
   const modified = req.clone({
@@ -83,8 +102,29 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(
       withInterceptors([demoBearer]),
 
-      // withXsrfConfiguration({ cookieName: 'g1_angular_xsrf', headerName: 'X-XSRF-TOKEN' }),
+      withXsrfConfiguration({
+        cookieName: 'g1_angular_xsrf',
+        headerName: 'X-XSRF-TOKEN',
+      }), // HttpXsrfTokenExtractor
       // withNoXsrfProtection()
     ),
   ],
 }).catch((error: unknown) => console.error(error));
+
+// const xsrfInterceptor: HttpInterceptorFn = (req, next) => {
+//   const token = inject(HttpXsrfTokenExtractor).getToken();
+
+//   const sameOrigin = new URL(req.url, document.baseURI).origin === location.origin;
+
+//   const mutating = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+
+//   if (sameOrigin && mutating && token) {
+//     req = req.clone({
+//       setHeaders: {
+//         'X-XSRF-TOKEN': token,
+//       },
+//     });
+//   }
+
+//   return next(req);
+// };
