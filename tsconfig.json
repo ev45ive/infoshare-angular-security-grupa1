@@ -21,9 +21,11 @@
       "@spartan-ng/helm/badge": ["./shared/ui/badge/src/index.ts"],
       "@spartan-ng/helm/alert": ["./shared/ui/alert/src/index.ts"]
     },
+    "strict": true
   },
 
   "angularCompilerOptions": {
+    "strictTemplates": true,
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true
