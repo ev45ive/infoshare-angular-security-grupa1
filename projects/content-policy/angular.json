@@ -19,7 +19,11 @@
             "outputPath": "dist"
           },
           "configurations": {
-            "production": { "outputHashing": "all" },
+            "production": { 
+              "outputHashing": "all",
+              "crossOrigin": "anonymous",
+              "aot": true,
+              "define": {}            },
             "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
           },
           "defaultConfiguration": "production"

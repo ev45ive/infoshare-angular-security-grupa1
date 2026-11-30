@@ -85,12 +85,14 @@ app.get('/{*path}', async (req: Request, res: Response, next: NextFunction) => {
     res.setHeader(name, `script-src 'self' 'nonce-${nonce}'; style-src 'self' 'nonce-${nonce}'; object-src 'none'; base-uri 'self'; report-uri /csp-report`);
   }
 
-  res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cache-Control', 'no-store'); // Do not store in cache - always fresh Nonce!
+
   try {
     let html = await readFile(path.join(browserRoot, 'index.html'), 'utf8');
-    html = html.replace('__LAB_NONCE__', nonce)
-      .replace(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`)
-      .replace(/<style\b(?![^>]*\bnonce=)/gi, `<style nonce="${nonce}"`)
+    html = html.replaceAll(/__LAB_NONCE__/gi, nonce)
+      .replaceAll(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`)
+      .replaceAll(/<style\b(?![^>]*\bnonce=)/gi, `<style nonce="${nonce}"`)
+      .replaceAll(/ngCspNonce="__LAB_NONCE__"/gi, `ngCspNonce="${nonce}"`)
       .replace('</body>', (mode === 'tt-default' ? '<script nonce="' + nonce + '">trustedTypes.createPolicy("default", { createHTML: (value) => value });</script>' : '') + (mode === 'hash' ? '<script>window.__hashProbe = "executed";</script>' : '<script>window.__policyProbe = "executed";</script>') + '<script nonce="' + nonce + '">window.__nonceProbe = "executed";</script></body>');
     res.type('html').send(html);
   } catch (error) {
