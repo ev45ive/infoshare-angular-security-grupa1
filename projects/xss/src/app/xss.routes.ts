@@ -7,6 +7,11 @@ import { Component } from '@angular/core';
 
 @Component({ selector: 'resource-demo', template: '<p>Przykładowy lokalny formularz.</p>' })
 class ResourceDemo {}
+
+
+
+
+
 import {
   DomHintComponent,
   DomLabComponent,
@@ -19,6 +24,7 @@ import {
   BypassSolutionComponent,
   BypassSolutionHintComponent,
 } from './scenarios/sanitizer-bypass';
+import { AngularBindings } from './scenarios/bindings';
 
 export const xssRoutes: Routes = [
   { path: '', pathMatch: 'full', component: XssShellComponent },
@@ -32,6 +38,7 @@ export const xssRoutes: Routes = [
   {
     path: 'xss',
     children: [
+      { path: 'bindings', component: AngularBindings },
       { path: 'dom', component: DomLabComponent },
       { path: 'dom-hint', outlet: 'hint', component: DomHintComponent },
       { path: 'dom-solution', component: DomSolutionComponent },
@@ -44,4 +51,5 @@ export const xssRoutes: Routes = [
   },
   { path: '**', redirectTo: '' },
 ];
+
 
