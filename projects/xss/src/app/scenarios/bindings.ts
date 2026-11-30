@@ -32,8 +32,8 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
       <h3 class="text-xl">[innerHTML] binding</h3>
       <div [innerHTML]="content()"></div>
       
-      <h3 class="text-xl">[innerHTML] bypass</h3>
-      <div [innerHTML]="safeContent()"></div>
+      <!-- <h3 class="text-xl">[innerHTML] bypass</h3>
+      <div [innerHTML]="safeContent()"></div> -->
 
     </div>
   `,

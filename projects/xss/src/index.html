@@ -5,6 +5,20 @@
     <title>Lab XSS i DOM</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="trusted-types angular angular#bundler default banana; require-trusted-types-for 'script'"
+    />
+    <script>
+      window.policyBanana = trustedTypes.createPolicy('default', {
+        // createHTML: (input) => sanitizer.sanitize(SecurityContext.HTML, input) ?? '',
+        createHTML: (input) => {
+          console.log('Sanitizing!:', input);
+          return input;
+        },
+      });
+    </script>
+    <!-- skrypty i reszta dokumentu poniżej -->
   </head>
   <body class="display-block">
     <app-root></app-root>
