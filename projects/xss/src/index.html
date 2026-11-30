@@ -12,8 +12,8 @@
     <script>
       window.policyBanana = trustedTypes.createPolicy('default', {
         // createHTML: (input) => sanitizer.sanitize(SecurityContext.HTML, input) ?? '',
-        createHTML: (input) => {
-          console.log('Sanitizing!:', input);
+        createHTML: (input,type, sink) => {
+          console.log('Sanitizing!:', input,type, sink);
           return input;
         },
       });
