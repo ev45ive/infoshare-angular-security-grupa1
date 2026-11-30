@@ -53,8 +53,8 @@ export class AngularDynamicLoading {
     { label: 'Chart ?', key: 'chart' },
   ];
 
-  async loadExample(key: string): Promise<void> {
-    if (key === '') return;
+  async loadExample(key: keyof typeof widgets): Promise<void> {
+    if (!key) return;
 
     const component = await widgets[key]();
 
@@ -74,4 +74,5 @@ export class AngularDynamicLoading {
 const widgets = {
   chart: () => import('./chart' + Math.random()).then((m) => m.Chart),
   table: () => import('./table').then((m) => m.TableExample),
-} as Record<string, () => Promise<any>>; // as const;
+ } as const;
+// } as Record<string, () => Promise<any>>; // as const;

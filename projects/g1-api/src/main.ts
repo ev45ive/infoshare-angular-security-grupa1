@@ -22,11 +22,14 @@ const demoBearer: HttpInterceptorFn = (req, next) => {
 
   // req.url.match(/???/)
 
-  if (target.origin !== 'http://127.0.0.1:4301' /* || target.pathname !== '/lab/interceptor/trusted' */) {
+  if (
+    target.origin !==
+    'http://127.0.0.1:4301' /* || target.pathname !== '/lab/interceptor/trusted' */
+  ) {
     return next(req);
   }
 
-  if(req.context.has(SKIP_AUTH)) return next(req);
+  if (req.context.has(SKIP_AUTH)) return next(req);
 
   // if (url.origin === API_ORIGIN) {
   //   req = req.clone({
@@ -49,10 +52,9 @@ const demoBearer: HttpInterceptorFn = (req, next) => {
 const SKIP_AUTH = new HttpContextToken(() => false);
 
 // http.post('/api/auth/refresh', {}, {
-  // context: new HttpContext().set(SKIP_AUTH, true),
+// context: new HttpContext().set(SKIP_AUTH, true),
 //   withCredentials: true
 // });
-
 
 // Types - SETS
 //  TOP - unknown (any?)
@@ -151,7 +153,6 @@ bootstrapApplication(AppComponent, {
 //   return next(req);
 // };
 
-
 // const telemetryInterceptor: HttpInterceptorFn = (req, next) => {
 //   const telemetry = inject(TelemetryService);
 //   const started = performance.now();
@@ -180,7 +181,6 @@ bootstrapApplication(AppComponent, {
 //   );
 // };
 
-
 // @Injectable()
 // class GlobalErrorHandler implements ErrorHandler {
 //   private telemetry = inject(TelemetryService);
@@ -196,3 +196,43 @@ bootstrapApplication(AppComponent, {
 // {
 //   provide: ErrorHandler, useClass: GlobalErrorHandler
 // }
+
+declare const __brand: unique symbol;
+
+type AccessToken = string & { [__brand]: 'AccessToken' }; // Branded Type 
+
+// const token1 : AccessToken = 'asd' // error
+// const token1 : string = 'asd' as AccessToken // ok
+
+type Session = { token: AccessToken };
+type AuthError = Error;
+
+type AuthState =
+  | { kind: 'initializing' }
+  | { kind: 'anonymous' }
+  | { kind: 'authenticating' }
+  | { kind: 'authenticated'; session: Session }
+  | { kind: 'refreshing'; session: Session }
+  | { kind: 'expired' }
+  | { kind: 'failed'; reason: AuthError };
+
+function assertNever(value: never): never {
+  throw new Error(`Unhandled state: ${value}`);
+}
+
+function tokenFor(state: AuthState): AccessToken | null {
+  switch (state.kind) {
+    case 'authenticated':
+      return state.session.token;
+    case 'refreshing':
+      return state.session.token;
+    case 'initializing':
+    case 'anonymous':
+    case 'authenticating':
+    case 'expired':
+    case 'failed':
+      return null;
+    default:
+      return assertNever(state);
+  }
+}
