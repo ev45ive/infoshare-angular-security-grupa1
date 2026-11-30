@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
       <h1>Example 1</h1>
       <p>This page is ready for an example.</p>
 
-      <textarea [(ngModel)]="content"></textarea>
+      <textarea [(ngModel)]="content" [ngModelOptions]="{ updateOn: 'blur' }" rows="10" class="border w-full m-5"></textarea>
 
       <div>{{ content() }}</div>
 

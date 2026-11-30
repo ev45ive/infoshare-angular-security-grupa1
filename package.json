@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "notes": "ng serve notes --host 127.0.0.1 --port 4200",
-    "lab:xss": "concurrently -k -n APP -c cyan \"ng serve xss --host 127.0.0.1 --port 4200\"",
+    "lab:xss": "concurrently -k -n APP -c cyan \"ng serve xss --host 127.0.0.1 --port 4201\"",
     "lab:messaging": "concurrently -k -n PORTAL,WIDGET,OTHER,LOG -c cyan,green,yellow,magenta \"ng serve browser-integration --host 127.0.0.1 --port 4212 --allowed-hosts app.localhost\" \"tsx projects/browser-integration/server.ts widget\" \"tsx projects/browser-integration/server.ts other\" \"tsx projects/browser-integration/server.ts log\"",
     "lab:navigation": "concurrently -k -n NAV -c cyan \"tsx projects/browser-integration/l2-1/server.ts\"",
     "lab:framing": "concurrently -k -n FRAME -c cyan \"tsx projects/browser-integration/l2-2/server.ts\"",
