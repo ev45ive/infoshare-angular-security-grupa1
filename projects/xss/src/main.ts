@@ -9,6 +9,9 @@ import { xssRoutes } from './app/xss.routes';
 // - angular syntax in string -> compiled render functions
 // template: '<router-outlet />' + Math.random() // Value could not be determined statically
 
+// Template/Component binding - selector must be a string
+//   Value could not be determined statically.(-991010)
+
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
