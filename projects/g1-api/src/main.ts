@@ -121,6 +121,15 @@ bootstrapApplication(AppComponent, {
       }), // HttpXsrfTokenExtractor
       // withNoXsrfProtection()
     ),
+
+    // withInterceptors([
+    //   originInterceptor,
+    //   telemetryInterceptor,
+    //   errorInterceptor,
+    //   authInterceptor,
+    //   cookieInterceptor,
+    //   retryInterceptor
+    // ])
   ],
 }).catch((error: unknown) => console.error(error));
 
