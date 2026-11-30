@@ -1,0 +1,20 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+body { margin: 0; }
+.header { background: #fff; border-bottom: 1px solid #e2e8f0; }
+.header-inner { max-width: 960px; margin: auto; padding: 0 24px; display: flex; align-items: center; gap: 40px; min-height: 64px; }
+.brand { color: #0f172a; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 8px; }
+nav a { color: #475569; padding: 8px 12px; border-radius: 6px; text-decoration: none; }
+nav a:hover, nav a.active { background: #eff6ff; color: #1d4ed8; }
+a:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.content { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+h1 { margin: 0 0 12px; font-size: 2rem; color: #0f172a; }
+p { margin: 0; color: #64748b; }
+@media (max-width: 480px) {
+  .header-inner { align-items: flex-start; flex-direction: column; gap: 8px; padding-top: 16px; padding-bottom: 12px; }
+}

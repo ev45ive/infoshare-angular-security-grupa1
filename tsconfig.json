@@ -12,32 +12,17 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@spartan-ng/helm/textarea": [
-        "./shared/ui/textarea/src/index.ts"
-      ],
-      "@spartan-ng/helm/utils": [
-        "./shared/ui/utils/src/index.ts"
-      ],
-      "@spartan-ng/helm/button": [
-        "./shared/ui/button/src/index.ts"
-      ],
-      "@spartan-ng/helm/card": [
-        "./shared/ui/card/src/index.ts"
-      ],
-      "@spartan-ng/helm/input": [
-        "./shared/ui/input/src/index.ts"
-      ],
-      "@spartan-ng/helm/label": [
-        "./shared/ui/label/src/index.ts"
-      ],
-      "@spartan-ng/helm/badge": [
-        "./shared/ui/badge/src/index.ts"
-      ],
-      "@spartan-ng/helm/alert": [
-        "./shared/ui/alert/src/index.ts"
-      ]
-    }
+      "@spartan-ng/helm/textarea": ["./shared/ui/textarea/src/index.ts"],
+      "@spartan-ng/helm/utils": ["./shared/ui/utils/src/index.ts"],
+      "@spartan-ng/helm/button": ["./shared/ui/button/src/index.ts"],
+      "@spartan-ng/helm/card": ["./shared/ui/card/src/index.ts"],
+      "@spartan-ng/helm/input": ["./shared/ui/input/src/index.ts"],
+      "@spartan-ng/helm/label": ["./shared/ui/label/src/index.ts"],
+      "@spartan-ng/helm/badge": ["./shared/ui/badge/src/index.ts"],
+      "@spartan-ng/helm/alert": ["./shared/ui/alert/src/index.ts"]
+    },
   },
+
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
@@ -45,6 +30,9 @@
   },
   "files": [],
   "references": [
+    {
+      "path": "./projects/notes/tsconfig.app.json"
+    },
     {
       "path": "./projects/__experiments/tsconfig.app.json"
     },
