@@ -22,9 +22,11 @@ const demoBearer: HttpInterceptorFn = (req, next) => {
 
   // req.url.match(/???/)
 
-  if (target.origin !== 'http://127.0.0.1:4301' || target.pathname !== '/lab/interceptor/trusted') {
+  if (target.origin !== 'http://127.0.0.1:4301' /* || target.pathname !== '/lab/interceptor/trusted' */) {
     return next(req);
   }
+
+  if(req.context.has(SKIP_AUTH)) return next(req);
 
   // if (url.origin === API_ORIGIN) {
   //   req = req.clone({
@@ -40,6 +42,17 @@ const demoBearer: HttpInterceptorFn = (req, next) => {
     }),
   );
 };
+
+/**
+ * Disables auth for reqeust  
+ */
+const SKIP_AUTH = new HttpContextToken(() => false);
+
+// http.post('/api/auth/refresh', {}, {
+  // context: new HttpContext().set(SKIP_AUTH, true),
+//   withCredentials: true
+// });
+
 
 // Types - SETS
 //  TOP - unknown (any?)
