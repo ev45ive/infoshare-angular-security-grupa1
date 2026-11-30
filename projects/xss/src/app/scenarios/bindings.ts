@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, SecurityContext, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HlmTextarea } from '../../../../../shared/ui/textarea/src';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -42,6 +42,8 @@ export class AngularBindings {
   content = signal('');
 
   sanitizer = inject(DomSanitizer)
+
+  sanitizedContent = computed(() =>  this.sanitizer.sanitize(SecurityContext.HTML, this.content()))
 
   safeContent = computed<SafeHtml>(() =>  this.sanitizer.bypassSecurityTrustHtml(this.content()))
 
