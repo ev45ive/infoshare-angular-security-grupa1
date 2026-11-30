@@ -12,12 +12,31 @@ import {
 } from '@angular/common/http';
 import { retry, timer } from 'rxjs';
 
+const allowedOrigins = new Set([location.origin, 'https://api.example.com']);
+
 // Jedyny endpoint, do którego interceptor dołącza fikcyjny token.
 const demoBearer: HttpInterceptorFn = (req, next) => {
   const target = new URL(req.url, location.origin);
-  if (target.origin === 'http://127.0.0.1:4301' && target.pathname === '/lab/interceptor/trusted') {
-    return next(req.clone({ setHeaders: { Authorization: 'Bearer fictional-demo-token' } }));
+
+  // req.url.match(/???/)
+
+  if (target.origin !== 'http://127.0.0.1:4301' || target.pathname !== '/lab/interceptor/trusted') {
+    return next(req);
   }
+
+  // if (url.origin === API_ORIGIN) {
+  //   req = req.clone({
+  //     withCredentials: true
+  //   });
+  // }
+
+  return next(
+    req.clone({
+      setHeaders: {
+        Authorization: 'Bearer fictional-demo-token',
+      },
+    }),
+  );
 
   return next(req).pipe(
     // retry({
@@ -29,7 +48,17 @@ const demoBearer: HttpInterceptorFn = (req, next) => {
     //     return timer(500 * retryCount ** 2) // exponential backoff
     //   },
     // })
-  )
+  );
+};
+
+const RIDinterceptor: HttpInterceptorFn = (req, next) => {
+  const modified = req.clone({
+    setHeaders: {
+      'X-Request-ID': crypto.randomUUID(),
+    },
+  });
+
+  return next(modified);
 };
 
 // Dictionary of HTTP status codes considered transient and safe to retry.
@@ -53,10 +82,9 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideHttpClient(
       withInterceptors([demoBearer]),
-      withXsrfConfiguration({ cookieName: 'g1_angular_xsrf', headerName: 'X-XSRF-TOKEN' }),
-      withNoXsrfProtection()
+
+      // withXsrfConfiguration({ cookieName: 'g1_angular_xsrf', headerName: 'X-XSRF-TOKEN' }),
+      // withNoXsrfProtection()
     ),
   ],
 }).catch((error: unknown) => console.error(error));
-
- 
