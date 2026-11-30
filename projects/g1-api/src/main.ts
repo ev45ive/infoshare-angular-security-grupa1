@@ -128,3 +128,32 @@ bootstrapApplication(AppComponent, {
 
 //   return next(req);
 // };
+
+
+// const telemetryInterceptor: HttpInterceptorFn = (req, next) => {
+//   const telemetry = inject(TelemetryService);
+//   const started = performance.now();
+
+//   return next(req).pipe(
+//     tap({
+//       next: event => {
+//         if (event instanceof HttpResponse) {
+//           telemetry.report('http.response', {
+//             method: req.method,
+//             status: event.status
+//           });
+//         }
+//       },
+//       error: error => {
+//         telemetry.report('http.error', {
+//           status: error.status
+//         });
+//       }
+//     }),
+//     finalize(() => {
+//       telemetry.report('http.duration', {
+//         ms: performance.now() - started
+//       });
+//     })
+//   );
+// };
