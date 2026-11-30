@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HlmTextarea } from '../../../../../shared/ui/textarea/src';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   // selector: 'app-example-one',
@@ -17,8 +18,6 @@ import { HlmTextarea } from '../../../../../shared/ui/textarea/src';
         }
       </select>
 
-
-
       <textarea
         hlmTextarea
         [(ngModel)]="content"
@@ -27,19 +26,29 @@ import { HlmTextarea } from '../../../../../shared/ui/textarea/src';
         class="w-full m-5"
       ></textarea>
 
+      <h3 class="text-xl">Template binding</h3>
       <div>{{ content() }}</div>
-
+      
+      <h3 class="text-xl">[innerHTML] binding</h3>
       <div [innerHTML]="content()"></div>
+      
+      <h3 class="text-xl">[innerHTML] bypass</h3>
+      <div [innerHTML]="safeContent()"></div>
+
     </div>
   `,
 })
 export class AngularBindings {
   content = signal('');
 
+  sanitizer = inject(DomSanitizer)
+
+  safeContent = computed<SafeHtml>(() =>  this.sanitizer.bypassSecurityTrustHtml(this.content()))
+
   examples = [
     '<div id="banana"><img src=x onerror="console.log(window)"> Hax0r! \x3Cscript> alert`test` ',
     '<a href="javascript: alert`test1` ">test </a>',
-    '<a href="#kotwica">naglowek </a> <div id="kotwica"> tresc </div>'
+    '<a href="#kotwica">naglowek 1 </a> <div id="kotwica" name="sekcja_1"> tresc 1</div>',
   ];
 
   loadExample(index: string): void {
