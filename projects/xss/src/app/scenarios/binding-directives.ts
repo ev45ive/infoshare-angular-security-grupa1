@@ -6,6 +6,7 @@ import {
   ElementRef,
   inject,
   input,
+  Renderer2,
   signal,
 } from '@angular/core';
 
@@ -39,9 +40,12 @@ export class ElementRefDirective {
     this.host.setAttribute('aria-pressed', String(active));
   }
 
+  renderer = inject(Renderer2);
+
   paint(tone: Tone): void {
     this.host.dataset['tone'] = tone;
     this.host.style.borderColor = TONE_COLOR[tone];
+    this.renderer.setStyle(this.host, 'borderColor', TONE_COLOR[tone]);
   }
 
   // Celowo podatny sink: innerHTML omija sanityzację Angulara.
