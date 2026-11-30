@@ -49,6 +49,7 @@ export class AngularBindings {
     '<div id="banana"><img src=x onerror="console.log(window)"> Hax0r! \x3Cscript> alert`test` ',
     '<a href="javascript: alert`test1` ">test </a>',
     '<a href="#kotwica">naglowek 1 </a> <div id="kotwica" name="sekcja_1"> tresc 1</div>',
+    '<a id="config" href="Banana1" name="url"> attacker.com/ </div> <a id="config" href="Banana2" name="value"> Phishing!</div>'
   ];
 
   loadExample(index: string): void {
