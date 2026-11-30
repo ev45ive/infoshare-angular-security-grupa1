@@ -12,7 +12,7 @@ import {
   type HttpInterceptorFn,
 } from '@angular/common/http';
 import { catchError, retry, timeout, timer } from 'rxjs';
-import { inject } from '@angular/core';
+import { inject, resource } from '@angular/core';
 
 const allowedOrigins = new Set([location.origin, 'https://api.example.com']);
 
@@ -64,13 +64,22 @@ const SKIP_AUTH = new HttpContextToken(() => false);
 
 //  BOTTOM - never
 
+function assertHttpError(error: unknown): asserts error is HttpErrorResponse {
+  if (!(error instanceof HttpErrorResponse)) throw 'Not HTTP ERROR';
+}
+
 const errorInterceptor: HttpInterceptorFn = (req, next) =>
   next(req).pipe(
     timeout(5_000),
     retry({
       count: 3,
       delay(error: unknown, retryCount) {
-        if (!(error instanceof HttpErrorResponse)) throw error;
+        // if (!isHttpError(error)) throw error;
+
+        error; // unknown
+        assertHttpError(error);
+        error; // HttpErrorResponse
+
         if (!RETRYABLE_HTTP_ERROR_CODES[error.status]) throw error;
 
         // if (error.status == 429 && error.headers.get('Retry-After'))
@@ -199,7 +208,7 @@ bootstrapApplication(AppComponent, {
 
 declare const __brand: unique symbol;
 
-type AccessToken = string & { [__brand]: 'AccessToken' }; // Branded Type 
+type AccessToken = string & { [__brand]: 'AccessToken' }; // Branded Type
 
 // const token1 : AccessToken = 'asd' // error
 // const token1 : string = 'asd' as AccessToken // ok
