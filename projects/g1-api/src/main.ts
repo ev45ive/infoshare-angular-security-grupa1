@@ -157,3 +157,20 @@ bootstrapApplication(AppComponent, {
 //     })
 //   );
 // };
+
+
+// @Injectable()
+// class GlobalErrorHandler implements ErrorHandler {
+//   private telemetry = inject(TelemetryService);
+
+//   handleError(error: unknown): void {
+//     this.telemetry.report(
+//       'application.unhandled-error',
+//       redactError(error)
+//     );
+//   }
+// }
+
+// {
+//   provide: ErrorHandler, useClass: GlobalErrorHandler
+// }
